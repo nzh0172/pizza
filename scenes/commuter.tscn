@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dtvomsbcdm6a"]
+
+[ext_resource type="Texture2D" uid="uid://bgiqjl0dmy6sx" path="res://icon.svg" id="1_d6tm7"]
+[ext_resource type="Script" uid="uid://csq4ceiq18ehg" path="res://scripts/commuter.gd" id="1_ylmcf"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_08k67"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ylmcf"]
+size = Vector2(150, 150)
+
+[node name="commuter" type="RigidBody2D" unique_id=305953405]
+input_pickable = true
+physics_material_override = SubResource("PhysicsMaterial_08k67")
+gravity_scale = 0.0
+contact_monitor = true
+max_contacts_reported = 2
+script = ExtResource("1_ylmcf")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1615650844]
+scale = Vector2(1.1727245, 1.1727245)
+texture = ExtResource("1_d6tm7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=717373180]
+shape = SubResource("RectangleShape2D_ylmcf")
+
+[node name="Label" type="Label" parent="." unique_id=1568380756]
+visible = false
+offset_left = -53.0
+offset_top = -166.0
+offset_right = 59.0
+offset_bottom = -91.0
+text = "aaaaaaaaaaaa
+aaaaaaaaaaaa
+aaaaaaaaaaaa"
+horizontal_alignment = 1
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
