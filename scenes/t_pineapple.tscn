@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bylj87cvfdttw"]
+
+[ext_resource type="PackedScene" uid="uid://dtvomsbcdm6a" path="res://scenes/topping.tscn" id="1_dakpr"]
+[ext_resource type="Texture2D" uid="uid://3pqbeswqwhpu" path="res://assets/pineapple.png" id="2_0e4s3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_drsw1"]
+radius = 20.524376
+
+[node name="pineapple" unique_id=305953405 instance=ExtResource("1_dakpr")]
+
+[node name="Sprite2D" parent="." index="0" unique_id=1615650844]
+texture = ExtResource("2_0e4s3")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=717373180]
+position = Vector2(0.5, 0)
+shape = SubResource("CircleShape2D_drsw1")

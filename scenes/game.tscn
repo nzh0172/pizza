@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://b21q3tyr0vv2h"]
 
-[ext_resource type="PackedScene" uid="uid://dtvomsbcdm6a" path="res://scenes/topping.tscn" id="1_uwrxv"]
 [ext_resource type="Script" uid="uid://63d3cpo7pu8q" path="res://scripts/game.gd" id="1_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://iclqcgo16eeb" path="res://scenes/pizza.tscn" id="3_lnu2h"]
 
@@ -15,14 +14,20 @@ offset_bottom = 87.0
 text = "fadsfafa"
 horizontal_alignment = 2
 
-[node name="topping" parent="." unique_id=2136770803 instance=ExtResource("1_uwrxv")]
-position = Vector2(341, 509)
-
 [node name="pizza" parent="." unique_id=1758488626 instance=ExtResource("3_lnu2h")]
 position = Vector2(575, 296)
 
-[node name="spawn" type="Marker2D" parent="." unique_id=1568018722]
+[node name="spawn_tl" type="Marker2D" parent="." unique_id=1568018722]
 position = Vector2(299, 76)
+
+[node name="spawn_tr" type="Marker2D" parent="." unique_id=527960329]
+position = Vector2(857, 76)
+
+[node name="spawn_bl" type="Marker2D" parent="." unique_id=1782808360]
+position = Vector2(299, 559)
+
+[node name="spawn_br" type="Marker2D" parent="." unique_id=637868414]
+position = Vector2(857, 559)
 
 [node name="target" type="Marker2D" parent="." unique_id=172017984]
 position = Vector2(585, 296)

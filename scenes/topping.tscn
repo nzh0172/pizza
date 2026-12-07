@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dtvomsbcdm6a"]
 
 [ext_resource type="Script" uid="uid://csq4ceiq18ehg" path="res://scripts/topping.gd" id="1_ylmcf"]
-[ext_resource type="Texture2D" uid="uid://cn4s0nrkx4lth" path="res://assets/peperoni.png" id="2_jabnp"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_08k67"]
 
@@ -20,10 +19,8 @@ script = ExtResource("1_ylmcf")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1615650844]
 position = Vector2(2, 0)
 scale = Vector2(0.122875005, 0.122875005)
-texture = ExtResource("2_jabnp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=717373180]
-visible = false
 position = Vector2(-0.25, -0.5)
 shape = SubResource("CircleShape2D_gnkdt")
 

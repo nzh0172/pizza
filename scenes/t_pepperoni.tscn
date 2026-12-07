@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cii1hvjlhg33r"]
+
+[ext_resource type="PackedScene" uid="uid://dtvomsbcdm6a" path="res://scenes/topping.tscn" id="1_fesbc"]
+[ext_resource type="Texture2D" uid="uid://cn4s0nrkx4lth" path="res://assets/peperoni.png" id="2_y83lq"]
+
+[node name="peperoni" unique_id=305953405 instance=ExtResource("1_fesbc")]
+
+[node name="Sprite2D" parent="." index="0" unique_id=1615650844]
+texture = ExtResource("2_y83lq")
