@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://iclqcgo16eeb"]
+
+[ext_resource type="Script" uid="uid://4j8h7pdkysud" path="res://scripts/pizza.gd" id="1_68jl8"]
+[ext_resource type="Texture2D" uid="uid://bqwcjd4qkulg" path="res://assets/pizza.png" id="2_d43s7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3owqy"]
+radius = 262.67
+
+[node name="pizza" type="Area2D" unique_id=1758488626]
+script = ExtResource("1_68jl8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1547473784]
+position = Vector2(-1, 0)
+scale = Vector2(0.5231482, 0.5231482)
+texture = ExtResource("2_d43s7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1255188246]
+visible = false
+shape = SubResource("CircleShape2D_3owqy")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

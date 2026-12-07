@@ -1,10 +1,4 @@
-class_name Commuter extends RigidBody2D
-
-# drag commuters to board the train and try to squeeze as many as you can
-# player must drag and hol
-# how do i make it so that there's small inertia after drag release?
-# two box. drag box A to box B (unmoved). when trying to drag box B it went to its start pos instead of current position after being moved by the box
-# TODO: violent rotation shaking when a stationary object being moved by an object being dragged: when collision areas overlapped
+class_name Topping extends RigidBody2D
 
 
 var start: Vector2 = Vector2.ZERO
@@ -19,16 +13,14 @@ func _ready() -> void:
 	linear_damp = 10.0
 	angular_damp = 10.0
 
-func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
-	if is_stationary():
-		for a in get_colliding_bodies():
-			if a is Commuter:
-				state.apply_force(-a.start)
+# need this to make it somehow work
+func _integrate_forces(_state: PhysicsDirectBodyState2D) -> void:
+	pass
 
 
 func _process(_delta: float) -> void:
 	if is_stationary():
-		start = position	# If a stationary commuter is moved by a dragged commuter, update its start pos
+		start = position	# If a stationary topping is moved by a dragged topping, update its start pos
 		#move_and_collide(Vector2.ZERO)
 	if is_dragging: handle_drag()
 
@@ -62,3 +54,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_released("drag") and is_dragging:
 		input_event.connect(_on_input_event)
 		start_release()
+
+
+func _on_body_entered(_body: Node) -> void:
+	pass

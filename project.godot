@@ -10,10 +10,15 @@ config_version=5
 
 [application]
 
-config/name="The Interchange"
+config/name="pizza"
 run/main_scene="uid://b21q3tyr0vv2h"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+GameManager="*uid://bdfaosdlpgb56"
+SignalHub="*uid://bebist1a87pah"
 
 [display]
 

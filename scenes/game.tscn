@@ -1,20 +1,33 @@
 [gd_scene format=3 uid="uid://b21q3tyr0vv2h"]
 
-[ext_resource type="PackedScene" uid="uid://dtvomsbcdm6a" path="res://scenes/commuter.tscn" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://dtvomsbcdm6a" path="res://scenes/topping.tscn" id="1_uwrxv"]
 [ext_resource type="Script" uid="uid://63d3cpo7pu8q" path="res://scripts/game.gd" id="1_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://iclqcgo16eeb" path="res://scenes/pizza.tscn" id="3_lnu2h"]
 
 [node name="game" type="Node2D" unique_id=1214259135]
 script = ExtResource("1_yqjtg")
 
-[node name="commuter" parent="." unique_id=2136770803 instance=ExtResource("1_uwrxv")]
-position = Vector2(329, 373)
-inertia = 1000.0
+[node name="score_label" type="Label" parent="." unique_id=800790287]
+offset_left = 931.0
+offset_top = 19.0
+offset_right = 1113.0
+offset_bottom = 87.0
+text = "fadsfafa"
+horizontal_alignment = 2
 
-[node name="commuter2" parent="." unique_id=1855903860 instance=ExtResource("1_uwrxv")]
-modulate = Color(0.49507117, 0.0032322686, 0.92931277, 1)
-position = Vector2(529, 380)
-inertia = 1000.0
+[node name="topping" parent="." unique_id=2136770803 instance=ExtResource("1_uwrxv")]
+position = Vector2(341, 509)
 
-[node name="commuter3" parent="." unique_id=851464306 instance=ExtResource("1_uwrxv")]
-modulate = Color(0.7659503, 0.7636122, 7.70092e-07, 1)
-position = Vector2(717, 380)
+[node name="pizza" parent="." unique_id=1758488626 instance=ExtResource("3_lnu2h")]
+position = Vector2(575, 296)
+
+[node name="spawn" type="Marker2D" parent="." unique_id=1568018722]
+position = Vector2(299, 76)
+
+[node name="target" type="Marker2D" parent="." unique_id=172017984]
+position = Vector2(585, 296)
+
+[node name="Timer" type="Timer" parent="." unique_id=434623614]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
