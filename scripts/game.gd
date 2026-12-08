@@ -1,7 +1,7 @@
 extends Node2D
 
 var TOPPING : PackedScene = load("uid://cii1hvjlhg33r")
-#@export var top: Dictionary [int, PackedScene]
+@export var topping_resource: ToppingResource
 
 
 
@@ -15,7 +15,7 @@ var TOPPING : PackedScene = load("uid://cii1hvjlhg33r")
 @onready var target: Marker2D = $target
 
 func spawn_toppings(spawn_marker: Marker2D) -> void:
-	var new_topping: Topping = TOPPING.instantiate()
+	var new_topping: Topping = topping_resource.get_random_topping().instantiate()
 	spawn_marker.add_child(new_topping)
 	var t = (target.position-spawn_marker.position) * 10
 	new_topping.apply_impulse(t)

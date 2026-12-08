@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ToppingResource" format=3 uid="uid://cwftxan6negac"]
+
+[ext_resource type="Script" uid="uid://de4j8861bv5cj" path="res://resources/toppings_resource.gd" id="1_3u4qa"]
+[ext_resource type="PackedScene" uid="uid://bylj87cvfdttw" path="res://scenes/t_pineapple.tscn" id="2_lahf0"]
+[ext_resource type="PackedScene" uid="uid://cii1hvjlhg33r" path="res://scenes/t_pepperoni.tscn" id="3_ujxnn"]
+
+[resource]
+script = ExtResource("1_3u4qa")
+top = Dictionary[int, PackedScene]({
+0: ExtResource("2_lahf0"),
+1: ExtResource("3_ujxnn")
+})
+metadata/_custom_type_script = "uid://de4j8861bv5cj"
