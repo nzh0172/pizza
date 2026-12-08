@@ -7,6 +7,7 @@ extends Node2D
 @onready var spawn_bl: Marker2D = $spawn_bl
 @onready var spawn_tr: Marker2D = $spawn_tr
 @onready var spawn_br: Marker2D = $spawn_br
+@onready var yellow_guy: Node2D = $"yellow guy"
 
 @onready var timer: Timer = $Timer
 @onready var target: Marker2D = $target
