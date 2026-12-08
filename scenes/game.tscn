@@ -5,6 +5,20 @@
 [ext_resource type="PackedScene" uid="uid://iclqcgo16eeb" path="res://scenes/pizza.tscn" id="3_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://bc1xf35xkt5dx" path="res://scenes/yellow_guy.tscn" id="4_lbhrr"]
 
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ro1pa"]
+normal = Vector2(25, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_kke7c"]
+normal = Vector2(-25, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_kxxe3"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_u3xfg"]
+normal = Vector2(0, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jh35h"]
+radius = 60.2
+
 [node name="game" type="Node2D" unique_id=1214259135]
 script = ExtResource("1_yqjtg")
 topping_resource = ExtResource("2_lbhrr")
@@ -38,7 +52,34 @@ position = Vector2(585, 296)
 [node name="Timer" type="Timer" parent="." unique_id=434623614]
 autostart = true
 
+[node name="despawn_area" type="Area2D" parent="." unique_id=1011054211]
+position = Vector2(310, 544)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="despawn_area" unique_id=565987408]
+position = Vector2(-308, -250)
+shape = SubResource("WorldBoundaryShape2D_ro1pa")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="despawn_area" unique_id=596003066]
+position = Vector2(842, -265)
+shape = SubResource("WorldBoundaryShape2D_kke7c")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="despawn_area" unique_id=952556022]
+position = Vector2(254, 202)
+shape = SubResource("WorldBoundaryShape2D_kxxe3")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="despawn_area" unique_id=1098997315]
+position = Vector2(281, -680)
+shape = SubResource("WorldBoundaryShape2D_u3xfg")
+
+[node name="cursor_aoe" type="Area2D" parent="." unique_id=1627991588]
+position = Vector2(2, 294)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="cursor_aoe" unique_id=250676402]
+shape = SubResource("CircleShape2D_jh35h")
+
 [node name="yellow guy" parent="." unique_id=830774073 instance=ExtResource("4_lbhrr")]
 position = Vector2(310, 544)
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="body_entered" from="despawn_area" to="." method="_on_despawn_area_body_entered"]
+[connection signal="body_entered" from="cursor_aoe" to="." method="_on_cursor_aoe_body_entered"]

@@ -8,9 +8,13 @@ extends Node2D
 @onready var spawn_tr: Marker2D = $spawn_tr
 @onready var spawn_br: Marker2D = $spawn_br
 @onready var yellow_guy: Node2D = $"yellow guy"
+@onready var despawn_area: Area2D = $despawn_area
+@onready var cursor_aoe: Area2D = $cursor_aoe
 
 @onready var timer: Timer = $Timer
 @onready var target: Marker2D = $target
+
+var apply_aoe: bool = false
 
 
 func spawn_toppings(spawn_marker: Marker2D) -> void:
@@ -36,6 +40,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	score_label.text = update_score_text()
+	cursor_aoe.position = get_global_mouse_position()
 
 
 func _on_timer_timeout() -> void:
@@ -45,9 +50,23 @@ func _on_timer_timeout() -> void:
 	#spawn_toppings(spawn_br)
 
 
+func _on_despawn_area_body_entered(body: Node2D) -> void:
+	if body is Topping: body.queue_free()
+
+
+func _on_cursor_aoe_body_entered(body: RigidBody2D) -> void:
+	if body is Topping and apply_aoe: 
+		body.apply_impulse(Vector2(1000,1000))
+
+
 func update_score_text() -> String:
 	var text : String = ""
 	for item in topping_resource.top_score.keys():
 		text += "%s : %s\n" % [topping_resource.TOPPING.keys()[item], 
 								topping_resource.top_score[item]]
 	return text
+
+		
+func _unhandled_input(event: InputEvent) -> void:
+	apply_aoe = true if event.is_action_pressed("space") else false
+		
