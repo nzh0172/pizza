@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c1qurkep8g6hv"]
+
+[ext_resource type="PackedScene" uid="uid://dtvomsbcdm6a" path="res://scenes/topping.tscn" id="1_q7waq"]
+[ext_resource type="Texture2D" uid="uid://cejnph1y1t75f" path="res://assets/olive.png" id="2_q7waq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_drsw1"]
+radius = 21.523243
+
+[node name="olive" unique_id=305953405 instance=ExtResource("1_q7waq")]
+TOPPING = 2
+
+[node name="Sprite2D" parent="." index="0" unique_id=1615650844]
+scale = Vector2(0.098, 0.098)
+texture = ExtResource("2_q7waq")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=717373180]
+position = Vector2(0.5, 0)
+shape = SubResource("CircleShape2D_drsw1")

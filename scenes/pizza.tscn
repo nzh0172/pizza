@@ -2,12 +2,14 @@
 
 [ext_resource type="Script" uid="uid://4j8h7pdkysud" path="res://scripts/pizza.gd" id="1_68jl8"]
 [ext_resource type="Texture2D" uid="uid://bqwcjd4qkulg" path="res://assets/pizza.png" id="2_d43s7"]
+[ext_resource type="Resource" uid="uid://cwftxan6negac" path="res://resources/toppings_resource.tres" id="2_pr8rg"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3owqy"]
 radius = 262.67
 
 [node name="pizza" type="Area2D" unique_id=1758488626]
 script = ExtResource("1_68jl8")
+topping_resource = ExtResource("2_pr8rg")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1547473784]
 position = Vector2(-1, 0)

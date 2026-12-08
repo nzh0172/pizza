@@ -3,11 +3,18 @@
 [ext_resource type="Script" uid="uid://de4j8861bv5cj" path="res://resources/toppings_resource.gd" id="1_3u4qa"]
 [ext_resource type="PackedScene" uid="uid://bylj87cvfdttw" path="res://scenes/t_pineapple.tscn" id="2_lahf0"]
 [ext_resource type="PackedScene" uid="uid://cii1hvjlhg33r" path="res://scenes/t_pepperoni.tscn" id="3_ujxnn"]
+[ext_resource type="PackedScene" uid="uid://c1qurkep8g6hv" path="res://scenes/t_olive.tscn" id="4_ujxnn"]
 
 [resource]
 script = ExtResource("1_3u4qa")
 top = Dictionary[int, PackedScene]({
 0: ExtResource("2_lahf0"),
-1: ExtResource("3_ujxnn")
+1: ExtResource("3_ujxnn"),
+2: ExtResource("4_ujxnn")
+})
+top_score = Dictionary[int, int]({
+0: 0,
+1: 0,
+2: 0
 })
 metadata/_custom_type_script = "uid://de4j8861bv5cj"

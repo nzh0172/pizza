@@ -1,5 +1,7 @@
 class_name Topping extends RigidBody2D
 
+# Define unique type of class Topping using our predefined enums
+@export var TOPPING: ToppingResource.TOPPING
 
 var start: Vector2 = Vector2.ZERO
 

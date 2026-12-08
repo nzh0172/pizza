@@ -1,9 +1,11 @@
 extends Node
 
-var score := 0
+var topping_resource: ToppingResource = load("res://resources/toppings_resource.tres")
 
-func add_score() -> void:
-	score += 1
 
-func minus_score() -> void:
-	score -= 1
+func add_score(enum_top: ToppingResource.TOPPING) -> void:
+	topping_resource.add_topping_score(enum_top)
+
+
+func minus_score(enum_top: ToppingResource.TOPPING) -> void:
+	topping_resource.minus_topping_score(enum_top)
