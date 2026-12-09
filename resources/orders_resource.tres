@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="OrderResource" format=3 uid="uid://cg233553u0ppj"]
+
+[ext_resource type="Script" uid="uid://c2xddhfkuh5bl" path="res://resources/orders_resource.gd" id="1_vyr03"]
+[ext_resource type="Resource" uid="uid://cwftxan6negac" path="res://resources/toppings_resource.tres" id="2_fw7d0"]
+
+[resource]
+script = ExtResource("1_vyr03")
+topping_resource = ExtResource("2_fw7d0")
+metadata/_custom_type_script = "uid://c2xddhfkuh5bl"
