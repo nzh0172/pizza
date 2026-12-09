@@ -17,4 +17,9 @@ top_score = Dictionary[int, int]({
 1: 0,
 2: 0
 })
+top_area = Dictionary[int, float]({
+0: 0.0,
+1: 0.0,
+2: 0.0
+})
 metadata/_custom_type_script = "uid://de4j8861bv5cj"

@@ -2,6 +2,7 @@ class_name Topping extends RigidBody2D
 
 # Define unique type of class Topping using our predefined enums
 @export var TOPPING: ToppingResource.TOPPING
+@onready var collision_area: CollisionShape2D = $CollisionShape2D
 
 var start: Vector2 = Vector2.ZERO
 
@@ -44,6 +45,11 @@ func start_release() -> void:
 
 func is_stationary() -> bool:
 	return start != position and !is_dragging
+	
+
+func get_topping_area() -> float:
+	var topping_shape: CircleShape2D = collision_area.shape
+	return topping_shape.radius
 	
 
 func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
