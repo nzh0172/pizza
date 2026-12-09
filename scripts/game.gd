@@ -35,7 +35,7 @@ func spawn_toppings(spawn_marker: Marker2D) -> void:
 
 
 func _ready() -> void:
-	pass
+	apply_aoe = false
 
 
 func _process(_delta: float) -> void:
@@ -64,9 +64,10 @@ func update_score_text() -> String:
 	for item in topping_resource.top_score.keys():
 		text += "%s : %s\n" % [topping_resource.TOPPING.keys()[item], 
 								topping_resource.top_score[item]]
+	text += "apply_aoe: %s" % str(apply_aoe)
 	return text
 
 		
-func _unhandled_input(event: InputEvent) -> void:
-	apply_aoe = true if event.is_action_pressed("space") else false
+func _unhandled_key_input(event: InputEvent) -> void:
+	apply_aoe = false if event.is_action_released("space") else true
 		
