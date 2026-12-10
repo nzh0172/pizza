@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="OrderBase" format=3 uid="uid://cu11g8dvutrkg"]
+
+[ext_resource type="Script" uid="uid://bd66me4mik7ro" path="res://resources/order_base.gd" id="1_pw3ka"]
+
+[resource]
+script = ExtResource("1_pw3ka")
+metadata/_custom_type_script = "uid://bd66me4mik7ro"

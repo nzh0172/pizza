@@ -19,9 +19,11 @@ func _on_body_entered(body: Node2D) -> void:
 	if body is Topping:
 		GameManager.add_score(body.TOPPING)
 		topping_resource.set_topping_area(body.get_topping_area(), true, body.TOPPING)
+		topping_resource.set_topping_area_pct(pizza_area, body.TOPPING)
 
 
 func _on_body_exited(body: Node2D) -> void:
 	if body is Topping:
 		GameManager.minus_score(body.TOPPING)
 		topping_resource.set_topping_area(body.get_topping_area(), false, body.TOPPING)
+		topping_resource.set_topping_area_pct(pizza_area, body.TOPPING)

@@ -5,6 +5,7 @@ enum TOPPING { PINEAPPLE, PEPPERONI, OLIVE }
 @export var top: Dictionary [TOPPING, PackedScene]
 @export var top_score: Dictionary [TOPPING, int]
 @export var top_area: Dictionary [TOPPING, float]
+@export var top_pct: Dictionary [TOPPING, float]
 
 
 func get_random_topping() -> PackedScene:
@@ -33,10 +34,19 @@ func set_topping_area(topping_area: float, add_else_minus: bool, enum_top: TOPPI
 	top_area.set(enum_top, new_topping_area)
 
 
-func get_topping_area_pct(pizza_area: float, enum_top: TOPPING) -> float:
+func calc_topping_area_pct(pizza_area: float, enum_top: TOPPING) -> float:
 	return get_topping_area(enum_top)/(pizza_area*2) * 100 # pizza sprite is scaled by half visually
 	
 
+func get_topping_area_pct(enum_top: TOPPING) -> float:
+	return top_pct.get(enum_top)
+	
+	
+func set_topping_area_pct(pizza_area: float, enum_top: TOPPING) -> void:
+	var pct = calc_topping_area_pct(pizza_area, enum_top)
+	top_pct.set(enum_top, pct)
+	
+	
 ################# TOPPING SCORES ######################
 
 func add_topping_score(enum_top: TOPPING) -> void:

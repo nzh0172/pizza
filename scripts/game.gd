@@ -1,6 +1,7 @@
 extends Node2D
 
 @export var topping_resource: ToppingResource
+@export var order_resource: OrderResource
 
 @onready var score_label: Label = $score_label
 @onready var spawn_tl: Marker2D = $spawn_tl
@@ -16,6 +17,7 @@ extends Node2D
 @onready var target: Marker2D = $target
 
 var apply_aoe: bool = false
+var new_orders: Array[OrderBase]
 
 
 func spawn_toppings(spawn_marker: Marker2D) -> void:
@@ -37,11 +39,13 @@ func spawn_toppings(spawn_marker: Marker2D) -> void:
 
 func _ready() -> void:
 	apply_aoe = false
+	new_orders = order_resource.create_order_multiple()
 
 
 func _process(_delta: float) -> void:
 	score_label.text = update_score_text()
 	cursor_aoe.position = get_global_mouse_position()
+	order_resource.is_order_done(new_orders)
 
 
 func _on_timer_timeout() -> void:
@@ -49,6 +53,8 @@ func _on_timer_timeout() -> void:
 	spawn_toppings(spawn_bl)
 	#spawn_toppings(spawn_tr)
 	#spawn_toppings(spawn_br)
+	new_orders = order_resource.create_order_multiple()
+	
 
 
 func _on_despawn_area_body_entered(body: Node2D) -> void:

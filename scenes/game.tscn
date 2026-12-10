@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://63d3cpo7pu8q" path="res://scripts/game.gd" id="1_yqjtg"]
 [ext_resource type="Resource" uid="uid://cwftxan6negac" path="res://resources/toppings_resource.tres" id="2_lbhrr"]
+[ext_resource type="Resource" uid="uid://cg233553u0ppj" path="res://resources/orders_resource.tres" id="3_iywne"]
 [ext_resource type="PackedScene" uid="uid://iclqcgo16eeb" path="res://scenes/pizza.tscn" id="3_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://bc1xf35xkt5dx" path="res://scenes/yellow_guy.tscn" id="4_lbhrr"]
 
@@ -22,6 +23,7 @@ radius = 60.2
 [node name="game" type="Node2D" unique_id=1214259135]
 script = ExtResource("1_yqjtg")
 topping_resource = ExtResource("2_lbhrr")
+order_resource = ExtResource("3_iywne")
 
 [node name="score_label" type="Label" parent="." unique_id=800790287]
 offset_left = 931.0
