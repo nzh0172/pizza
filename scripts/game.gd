@@ -10,6 +10,7 @@ extends Node2D
 @onready var yellow_guy: Node2D = $"yellow guy"
 @onready var despawn_area: Area2D = $despawn_area
 @onready var cursor_aoe: Area2D = $cursor_aoe
+@onready var pizza: Pizza = $pizza
 
 @onready var timer: Timer = $Timer
 @onready var target: Marker2D = $target
@@ -64,7 +65,13 @@ func update_score_text() -> String:
 	for item in topping_resource.top_score.keys():
 		text += "%s : %s\n" % [topping_resource.TOPPING.keys()[item], 
 								topping_resource.top_score[item]]
-	text += "apply_aoe: %s" % str(apply_aoe)
+	text += "apply_aoe: %s\n" % str(apply_aoe)
+	for item in topping_resource.top_area.keys():
+		text += "%s : %.2f\n" % [topping_resource.TOPPING.keys()[item], 
+								topping_resource.top_area[item]]
+	for item in topping_resource.top_area.keys():
+		text += "%s : %.2f%%\n" % [topping_resource.TOPPING.keys()[item], 
+								pizza.get_topping_area_pct(item)]
 	return text
 
 		

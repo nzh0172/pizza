@@ -11,15 +11,17 @@ func _ready() -> void:
 	pizza_shape = pizza_cshape.shape
 	pizza_area = pizza_shape.radius
 
+func get_topping_area_pct(enum_top: ToppingResource.TOPPING) -> float:
+	return topping_resource.get_topping_area(enum_top)/(pizza_area*2) * 100 # pizza sprite is scaled by half visually
+
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is Topping:
 		GameManager.add_score(body.TOPPING)
-		topping_resource.set_topping_area_percentage(pizza_area, body.get_topping_area(), body.TOPPING)
-		print(body.TOPPING, ": ", topping_resource.get_topping_area_percentage(body.TOPPING))
+		topping_resource.set_topping_area(body.get_topping_area(), true, body.TOPPING)
 
 
 func _on_body_exited(body: Node2D) -> void:
 	if body is Topping:
 		GameManager.minus_score(body.TOPPING)
-	
+		topping_resource.set_topping_area(body.get_topping_area(), false, body.TOPPING)
