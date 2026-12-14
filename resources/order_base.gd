@@ -9,13 +9,12 @@ enum THRESHOLD { BIG_EQUAL, SMALL_EQUAL }
 
 
 func compare(value: float) -> bool:
-	match(threshold):
-		THRESHOLD.BIG_EQUAL:   return value >= min_threshold
-		THRESHOLD.SMALL_EQUAL: return value <= min_threshold
-	return false
+	if THRESHOLD.BIG_EQUAL:
+		return value >= min_threshold
+	else: return value <= min_threshold
 
 
 func random() -> void:	
 	topping_want = ToppingResource.TOPPING.values().pick_random()
 	threshold = THRESHOLD.values().pick_random()
-	min_threshold = randf_range(0, 100)
+	min_threshold = randf_range(0, 10)

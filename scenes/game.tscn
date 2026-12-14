@@ -33,6 +33,13 @@ offset_bottom = 87.0
 text = "fadsfafa"
 horizontal_alignment = 2
 
+[node name="order_label" type="Label" parent="." unique_id=1797256056]
+offset_left = 23.0
+offset_top = 18.0
+offset_right = 86.0
+offset_bottom = 41.0
+text = "fadsfafa"
+
 [node name="pizza" parent="." unique_id=1758488626 instance=ExtResource("3_lnu2h")]
 position = Vector2(575, 296)
 

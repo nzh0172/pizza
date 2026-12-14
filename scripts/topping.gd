@@ -49,7 +49,7 @@ func is_stationary() -> bool:
 
 func get_topping_area() -> float:
 	var topping_shape: CircleShape2D = collision_area.shape
-	return topping_shape.radius
+	return pow(topping_shape.radius, 2) * PI
 	
 
 func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:

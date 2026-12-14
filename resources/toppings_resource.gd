@@ -35,7 +35,7 @@ func set_topping_area(topping_area: float, add_else_minus: bool, enum_top: TOPPI
 
 
 func calc_topping_area_pct(pizza_area: float, enum_top: TOPPING) -> float:
-	return get_topping_area(enum_top)/(pizza_area*2) * 100 # pizza sprite is scaled by half visually
+	return get_topping_area(enum_top)/(pizza_area) * 100
 	
 
 func get_topping_area_pct(enum_top: TOPPING) -> float:

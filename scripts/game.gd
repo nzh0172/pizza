@@ -4,6 +4,7 @@ extends Node2D
 @export var order_resource: OrderResource
 
 @onready var score_label: Label = $score_label
+@onready var order_label: Label = $order_label
 @onready var spawn_tl: Marker2D = $spawn_tl
 @onready var spawn_bl: Marker2D = $spawn_bl
 @onready var spawn_tr: Marker2D = $spawn_tr
@@ -40,12 +41,14 @@ func spawn_toppings(spawn_marker: Marker2D) -> void:
 func _ready() -> void:
 	apply_aoe = false
 	new_orders = order_resource.create_order_multiple()
+	SignalHub.is_order_done.connect(update_order_label_on_order_complete)
 
 
 func _process(_delta: float) -> void:
 	score_label.text = update_score_text()
+	order_label.text = update_order_label()
 	cursor_aoe.position = get_global_mouse_position()
-	order_resource.is_order_done(new_orders)
+	order_resource.is_order_done(new_orders) # TODO: check on each order 
 
 
 func _on_timer_timeout() -> void:
@@ -53,7 +56,6 @@ func _on_timer_timeout() -> void:
 	spawn_toppings(spawn_bl)
 	#spawn_toppings(spawn_tr)
 	#spawn_toppings(spawn_br)
-	new_orders = order_resource.create_order_multiple()
 	
 
 
@@ -83,4 +85,13 @@ func update_score_text() -> String:
 		
 func _unhandled_key_input(event: InputEvent) -> void:
 	apply_aoe = false if event.is_action_released("space") else true
-		
+	
+
+func update_order_label() -> String:
+	var text : String = order_resource.print_order_multiple(new_orders)
+	return text
+
+
+func update_order_label_on_order_complete() -> void:
+	#new_orders.erase()
+	new_orders = order_resource.create_order_multiple()
