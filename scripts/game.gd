@@ -1,7 +1,7 @@
 extends Node2D
 
 @export var topping_resource: ToppingResource
-@export var order_resource: OrderResource
+
 
 @onready var score_label: Label = $score_label
 @onready var order_label: Label = $order_label
@@ -19,6 +19,7 @@ extends Node2D
 
 var apply_aoe: bool = false
 var new_orders: Array[OrderBase]
+var new_game_session: GameSession
 
 
 func spawn_toppings(spawn_marker: Marker2D) -> void:
@@ -40,15 +41,16 @@ func spawn_toppings(spawn_marker: Marker2D) -> void:
 
 func _ready() -> void:
 	apply_aoe = false
-	new_orders = order_resource.create_order_multiple()
 	SignalHub.is_order_done.connect(update_order_label_on_order_complete)
+	new_game_session = GameSession.new()
+	new_orders = new_game_session.new_orders
+	add_child(new_game_session)
 
 
 func _process(_delta: float) -> void:
 	score_label.text = update_score_text()
 	order_label.text = update_order_label()
 	cursor_aoe.position = get_global_mouse_position()
-	order_resource.is_order_done(new_orders) # TODO: check on each order 
 
 
 func _on_timer_timeout() -> void:
@@ -70,16 +72,16 @@ func _on_cursor_aoe_body_entered(body: RigidBody2D) -> void:
 
 func update_score_text() -> String:
 	var text : String = ""
-	for item in topping_resource.top_score.keys():
+	for item in new_game_session.top_score.keys():
 		text += "%s : %s\n" % [topping_resource.TOPPING.keys()[item], 
-								topping_resource.top_score[item]]
+								new_game_session.top_score[item]]
 	text += "apply_aoe: %s\n" % str(apply_aoe)
-	for item in topping_resource.top_area.keys():
+	for item in new_game_session.top_area.keys():
 		text += "%s : %.2f\n" % [topping_resource.TOPPING.keys()[item], 
-								topping_resource.top_area[item]]
-	for item in topping_resource.top_area.keys():
+								new_game_session.top_area[item]]
+	for item in new_game_session.top_area.keys():
 		text += "%s : %.2f%%\n" % [topping_resource.TOPPING.keys()[item], 
-								pizza.get_topping_area_pct(item)]
+								new_game_session.get_topping_area_pct(item)]
 	return text
 
 		
@@ -88,10 +90,10 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	
 
 func update_order_label() -> String:
-	var text : String = order_resource.print_order_multiple(new_orders)
+	var text : String = new_game_session.print_order_multiple(new_orders)
 	return text
 
 
 func update_order_label_on_order_complete() -> void:
 	#new_orders.erase()
-	new_orders = order_resource.create_order_multiple()
+	new_orders = new_game_session.create_order_multiple()
