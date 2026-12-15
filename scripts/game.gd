@@ -34,6 +34,9 @@ func spawn_toppings(spawn_marker: Marker2D) -> void:
 	
 	await get_tree().create_timer(1.0).timeout
 	
+	# Avoid race condition between await timer and clear topping
+	if not is_instance_valid(new_topping): return
+	
 	new_topping.freeze = false
 	new_topping.apply_impulse(t)
 	new_topping.input_pickable = true
@@ -95,5 +98,18 @@ func update_order_label() -> String:
 
 
 func update_order_label_on_order_complete() -> void:
-	#new_orders.erase()
-	new_orders = new_game_session.create_order_multiple()
+	# Delete all instances of toppings
+	call_deferred("clear")
+	print("test")
+	
+	# Get the updated new orders from game session's is_order_done
+	new_game_session.clear_order() # TODO: it doesnt reset, went negative
+	new_orders = new_game_session.new_orders
+	#SignalHub.is_order_done.disconnect(update_order_label_on_order_complete)
+
+	
+
+func clear() -> void:
+	for body in spawn_bl.get_children():
+		if body is Topping:
+			body.queue_free()

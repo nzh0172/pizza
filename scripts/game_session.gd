@@ -7,6 +7,7 @@ var top_area: Dictionary [ToppingResource.TOPPING, float]
 var top_pct: Dictionary [ToppingResource.TOPPING, float]
 
 var new_orders: Array[OrderBase]
+var orders_completed: int
 
 ######################### GAME SESSION #############################
 
@@ -29,6 +30,15 @@ func _ready() -> void:
 func update_topping_coverage(topping_area: float, add_else_minus: bool, pizza_area: float, enum_top: ToppingResource.TOPPING) -> void:
 	set_topping_area(topping_area, add_else_minus, enum_top)
 	set_topping_area_pct(pizza_area, enum_top)
+
+
+func clear_order() -> void:
+	for topping in ToppingResource.TOPPING.values():
+		top_score[topping] = 0
+		top_area[topping] = 0.0
+		top_pct[topping] = 0.0
+		
+	#new_orders.clear()
 
 
 func get_topping_area(enum_top: ToppingResource.TOPPING) -> float:
@@ -89,15 +99,24 @@ func is_target_pct_reached(min_threshold: float, enum_top: ToppingResource.TOPPI
 
 
 func is_order_done() -> bool:
+	var total_topping: int = new_orders.size()
+	var current_topping: int = 0
+	
 	for i in range(new_orders.size()):
 		var new_order_topping_want = new_orders[i].topping_want
 		#var new_order_threshold  =   OrderBase.THRESHOLD.find_key(new_order[i].threshold)
 		var new_order_min_threshold =  new_orders[i].min_threshold
+		
 		if is_target_pct_reached(new_order_min_threshold, new_order_topping_want):
-			SignalHub.emit_is_order_done()
-			return true
-		#print(new_orders[i].topping_want, is_target_pct_reached(new_order_min_threshold, new_order_topping_want), new_order_min_threshold, top_pct[i])
+			current_topping += 1
 
+			
+	if total_topping == current_topping:
+		clear_order()
+		new_orders = create_order_multiple()
+		SignalHub.emit_is_order_done()
+		return true
+		
 	return false
 	
 
@@ -122,8 +141,8 @@ func create_order_text() -> void:
 	pass
 	
 
-func remove_order() -> void:
-	pass
+func remove_single_topping(topping_idx : int) -> void:
+	new_orders.remove_at(topping_idx)
 
 
 func print_order(new_order: OrderBase) -> void:

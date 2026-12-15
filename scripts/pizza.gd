@@ -10,6 +10,7 @@ func _ready() -> void:
 	# CollisionShape2D > CircleShape2D > radius
 	pizza_shape = pizza_cshape.shape
 	pizza_area = pow(pizza_shape.radius, 2) * PI
+	#SignalHub.is_order_done.connect(_on_body_exited)
 
 
 func _on_body_entered(body: Node2D) -> void:
