@@ -58,6 +58,9 @@ func set_topping_area(topping_area: float, add_else_minus: bool, enum_top: Toppi
 		new_topping_area = get_topping_area(enum_top) + topping_area
 	else:
 		new_topping_area = get_topping_area(enum_top) - topping_area
+		
+	if new_topping_area < 0: new_topping_area = 0
+	
 	top_area.set(enum_top, new_topping_area)
 
 

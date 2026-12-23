@@ -9,6 +9,7 @@ var start: Vector2 = Vector2.ZERO
 var drag_start: Vector2 = Vector2.ZERO
 var drag_vector: Vector2 = Vector2.ZERO
 var is_dragging: bool = false
+var is_apply_aoe: bool = false
 
 
 func _ready() -> void:
@@ -20,7 +21,7 @@ func _ready() -> void:
 func _integrate_forces(_state: PhysicsDirectBodyState2D) -> void:
 	pass
 
-
+ 
 func _process(_delta: float) -> void:
 	if is_stationary():
 		start = position	# If a stationary topping is moved by a dragged topping, update its start pos
