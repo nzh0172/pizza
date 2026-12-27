@@ -6,6 +6,7 @@ enum TOPPING { PINEAPPLE, PEPPERONI, OLIVE }
 @export var top_score: Dictionary [TOPPING, int]
 @export var top_area: Dictionary [TOPPING, float]
 @export var top_pct: Dictionary [TOPPING, float]
+@export var top_icon_ui: Dictionary [TOPPING, Texture]
 
 
 func get_random_topping() -> PackedScene:

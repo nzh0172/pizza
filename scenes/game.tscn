@@ -4,6 +4,7 @@
 [ext_resource type="Resource" uid="uid://cwftxan6negac" path="res://resources/toppings_resource.tres" id="2_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://iclqcgo16eeb" path="res://scenes/pizza.tscn" id="3_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://bc1xf35xkt5dx" path="res://scenes/yellow_guy.tscn" id="4_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://di1m6jfquvdiu" path="res://scenes/topping_progressUi.tscn" id="5_iywne"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ro1pa"]
 normal = Vector2(25, 0)
@@ -32,10 +33,10 @@ text = "fadsfafa"
 horizontal_alignment = 2
 
 [node name="order_label" type="Label" parent="." unique_id=1797256056]
-offset_left = 23.0
-offset_top = 18.0
-offset_right = 86.0
-offset_bottom = 41.0
+offset_left = 56.0
+offset_top = 224.0
+offset_right = 119.0
+offset_bottom = 247.0
 text = "fadsfafa"
 
 [node name="pizza" parent="." unique_id=1758488626 instance=ExtResource("3_lnu2h")]
@@ -86,6 +87,8 @@ shape = SubResource("CircleShape2D_jh35h")
 
 [node name="yellow guy" parent="." unique_id=830774073 instance=ExtResource("4_lbhrr")]
 position = Vector2(310, 544)
+
+[node name="topping_progressUi" parent="." unique_id=636128284 instance=ExtResource("5_iywne")]
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="body_entered" from="despawn_area" to="." method="_on_despawn_area_body_entered"]

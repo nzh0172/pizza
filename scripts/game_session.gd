@@ -30,6 +30,7 @@ func _ready() -> void:
 func update_topping_coverage(topping_area: float, add_else_minus: bool, pizza_area: float, enum_top: ToppingResource.TOPPING) -> void:
 	set_topping_area(topping_area, add_else_minus, enum_top)
 	set_topping_area_pct(pizza_area, enum_top)
+	SignalHub.emit_update_topping_progress_bar(top_pct)
 
 
 func clear_order() -> void:
@@ -96,21 +97,23 @@ func get_topping_score(enum_top: ToppingResource.TOPPING) -> int:
 ################# ORDERS ######################
 
 
-func is_target_pct_reached(min_threshold: float, enum_top: ToppingResource.TOPPING) -> bool:
+func is_target_pct_reached(min_threshold: float, threshold: OrderBase.THRESHOLD ,enum_top: ToppingResource.TOPPING) -> bool:
 	var pct: float = get_topping_area_pct(enum_top)
-	return pct >= min_threshold
+	if threshold == OrderBase.THRESHOLD.BIG_EQUAL:
+		return pct >= min_threshold
+	return pct <= min_threshold
 
 
 func is_order_done() -> bool:
 	var total_topping: int = new_orders.size()
 	var current_topping: int = 0
-	
+		
 	for i in range(new_orders.size()):
 		var new_order_topping_want = new_orders[i].topping_want
-		#var new_order_threshold  =   OrderBase.THRESHOLD.find_key(new_order[i].threshold)
+		var new_order_threshold  =   new_orders[i].threshold
 		var new_order_min_threshold =  new_orders[i].min_threshold
 		
-		if is_target_pct_reached(new_order_min_threshold, new_order_topping_want):
+		if is_target_pct_reached(new_order_min_threshold, new_order_threshold, new_order_topping_want):
 			current_topping += 1
 
 			
@@ -124,19 +127,35 @@ func is_order_done() -> bool:
 	
 
 # Single topping
-func create_order() -> OrderBase:
-	var new_order: OrderBase = OrderBase.new()
-	new_order.random()
-	return new_order
+#func create_order() -> OrderBase:
+	#var new_order: OrderBase = OrderBase.new()
+	#new_order.random()
+	#return new_order
 	
 
 # Multiple topping
 func create_order_multiple() -> Array[OrderBase]:
 	var new_order_arr: Array[OrderBase]
+	var available_top: Array = ToppingResource.TOPPING.values()
+	var available_top_ui: Array
+	
+	SignalHub.emit_show_topping_progress_bar([])
+	
 	for i in range(2):
 		var o: OrderBase = OrderBase.new()
-		o.random()
-		new_order_arr.append(o)
+		
+		# avoid duplicate toppings
+		if o.topping_want in available_top:
+			o.random_value()
+			o.random_topping(available_top)
+			available_top.pop_at(o.topping_want)
+			available_top_ui.append(o.topping_want)
+			new_order_arr.append(o)
+	
+	SignalHub.emit_show_topping_progress_bar(available_top_ui)
+			
+	available_top = ToppingResource.TOPPING.values() # reset available top
+	available_top_ui.clear()
 	return new_order_arr
 	
 

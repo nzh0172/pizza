@@ -100,7 +100,6 @@ func update_order_label() -> String:
 func update_order_label_on_order_complete() -> void:
 	# Delete all instances of toppings
 	call_deferred("clear")
-	print("test")
 	
 	# Get the updated new orders from game session's is_order_done
 	new_game_session.clear_order() # TODO: it doesnt reset, went negative
