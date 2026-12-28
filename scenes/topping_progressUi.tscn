@@ -65,9 +65,3 @@ expand_mode = 1
 [node name="ProgressBar" type="ProgressBar" parent="MarginContainer/VBoxContainer/PB_Olive" unique_id=917051433]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
-
-[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=130332055]
-visible = false
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0

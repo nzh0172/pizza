@@ -4,6 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://bylj87cvfdttw" path="res://scenes/t_pineapple.tscn" id="2_lahf0"]
 [ext_resource type="PackedScene" uid="uid://cii1hvjlhg33r" path="res://scenes/t_pepperoni.tscn" id="3_ujxnn"]
 [ext_resource type="PackedScene" uid="uid://c1qurkep8g6hv" path="res://scenes/t_olive.tscn" id="4_ujxnn"]
+[ext_resource type="Texture2D" uid="uid://3pqbeswqwhpu" path="res://assets/pineapple.png" id="5_2vdnc"]
+[ext_resource type="Texture2D" uid="uid://b6fpeekcrpadb" path="res://assets/pepperoni.png" id="6_vg35y"]
+[ext_resource type="Texture2D" uid="uid://cejnph1y1t75f" path="res://assets/olive.png" id="7_m44hw"]
 
 [resource]
 script = ExtResource("1_3u4qa")
@@ -26,5 +29,10 @@ top_pct = Dictionary[int, float]({
 0: 0.0,
 1: 0.0,
 2: 0.0
+})
+top_icon_ui = Dictionary[int, Texture]({
+0: ExtResource("5_2vdnc"),
+1: ExtResource("6_vg35y"),
+2: ExtResource("7_m44hw")
 })
 metadata/_custom_type_script = "uid://de4j8861bv5cj"

@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bh8ai31jyf2vn"]
+
+[ext_resource type="Script" uid="uid://bsm8mx3erlmax" path="res://scripts/progress_bar.gd" id="1_tumid"]
+[ext_resource type="Resource" uid="uid://cwftxan6negac" path="res://resources/toppings_resource.tres" id="2_relan"]
+[ext_resource type="Texture2D" uid="uid://dyc574l5k5f2n" path="res://assets/progress_frame.png" id="2_tumid"]
+[ext_resource type="Texture2D" uid="uid://dnlqwbdpylpta" path="res://assets/progress2.png" id="3_relan"]
+[ext_resource type="Texture2D" uid="uid://c7nyc2b6bmc2g" path="res://assets/progress_limit.png" id="4_dk1bo"]
+
+[node name="ProgressBar" type="HBoxContainer" unique_id=1830974681]
+offset_right = 234.0
+offset_bottom = 30.0
+size_flags_horizontal = 8
+size_flags_vertical = 0
+script = ExtResource("1_tumid")
+TOPPING_RESOURCE = ExtResource("2_relan")
+
+[node name="ToppingIcon" type="TextureRect" parent="." unique_id=663983696]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+expand_mode = 1
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1224553358]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture_over = ExtResource("2_tumid")
+texture_progress = ExtResource("3_relan")
+
+[node name="ProgressLimitBar" type="TextureProgressBar" parent="TextureProgressBar" unique_id=156999030]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 40.0
+value = 50.0
+texture_over = ExtResource("2_tumid")
+texture_progress = ExtResource("4_dk1bo")
+texture_progress_offset = Vector2(192, 0)

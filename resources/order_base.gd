@@ -11,7 +11,7 @@ enum THRESHOLD { BIG_EQUAL, SMALL_EQUAL }
 func random_value() -> void:	
 	#topping_want = ToppingResource.TOPPING.values().pick_random()
 	threshold = THRESHOLD.values().pick_random()
-	min_threshold = randf_range(0, 10)
+	min_threshold = randf_range(10, 50)
 
 
 func random_topping(top: Array) -> void:
