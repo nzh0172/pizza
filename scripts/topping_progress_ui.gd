@@ -44,19 +44,19 @@ func update_topping_progress_bar(top_pct: Dictionary[ToppingResource.TOPPING, fl
 		pass
 
 
-func show_topping_progress_bar(available_top: Array, progress_limit: Dictionary[ToppingResource.TOPPING, float]) -> void:	
+func show_topping_progress_bar(available_top: Array, progress_limit: Dictionary[ToppingResource.TOPPING, float], progress_threshold: Dictionary[ToppingResource.TOPPING, OrderBase.THRESHOLD]) -> void:	
 	var child = v_box_container.get_children()
 	for item in child:
 		if item is ProgressBarTop:
 			if item.name == "PB_PINEAPPLE" and ToppingResource.TOPPING.PINEAPPLE in available_top:
 				item.show()
-				item.set_limit_bar(progress_limit[0])
+				item.set_limit_bar(progress_limit[0], progress_threshold[0])
 			elif item.name == "PB_PEPPERONI" and ToppingResource.TOPPING.PEPPERONI in available_top:
 				item.show()
-				item.set_limit_bar(progress_limit[1])
+				item.set_limit_bar(progress_limit[1], progress_threshold[1])
 			elif item.name == "PB_OLIVE" and ToppingResource.TOPPING.OLIVE in available_top:
 				item.show()
-				item.set_limit_bar(progress_limit[2])
+				item.set_limit_bar(progress_limit[2], progress_threshold[2])
 			else:
 				item.hide()
 		pass	

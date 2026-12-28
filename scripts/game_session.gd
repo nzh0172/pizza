@@ -139,6 +139,7 @@ func create_order_multiple() -> Array[OrderBase]:
 	var available_top: Array = ToppingResource.TOPPING.values()
 	var available_top_ui: Array
 	var progress_limit_ui: Dictionary[ToppingResource.TOPPING, float]
+	var progress_threshold_ui: Dictionary[ToppingResource.TOPPING, OrderBase.THRESHOLD]
 		
 	for i in range(2):
 		var o: OrderBase = OrderBase.new()
@@ -149,16 +150,18 @@ func create_order_multiple() -> Array[OrderBase]:
 			o.random_topping(available_top)
 			available_top.pop_at(o.topping_want)
 			available_top_ui.append(o.topping_want)
-			#progress_limit_ui.append(o.min_threshold)
 			progress_limit_ui.set(o.topping_want, o.min_threshold)
+			progress_threshold_ui.set(o.topping_want, o.threshold)
 
 			new_order_arr.append(o)
 	
-	SignalHub.emit_show_topping_progress_bar(available_top_ui, progress_limit_ui)
+	SignalHub.emit_show_topping_progress_bar(available_top_ui, progress_limit_ui, progress_threshold_ui)
 			
 	available_top = ToppingResource.TOPPING.values() # reset available top
 	available_top_ui.clear()
 	progress_limit_ui.clear()
+	progress_threshold_ui.clear()
+	
 	return new_order_arr
 	
 
